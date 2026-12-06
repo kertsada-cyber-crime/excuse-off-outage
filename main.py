@@ -38,6 +38,11 @@ def main() -> int:
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
     os.chmod(path, 0o644)
+    # Read back and confirm the file holds exactly the entry, byte for byte.
+    with open(path, encoding="utf-8") as f:
+        if f.read() != LINE:
+            print("entry.txt does not match the entry", file=sys.stderr)
+            return 1
     print(LINE)
     print(f"wrote {len(LINE)} characters to {path}")
     return 0
